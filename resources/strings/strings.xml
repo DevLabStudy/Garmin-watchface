@@ -13,4 +13,36 @@
     <string id="ColorBlue">Blue</string>
     <string id="ColorRed">Red</string>
 
+    <string id="FreeSettingsTitle">Free settings</string>
+    <string id="FreeSettingsDescription">Basic watch face options</string>
+    <string id="UseLeadingZeroTitle">Leading zero in time</string>
+    <string id="DateFormatTitle">Date format</string>
+    <string id="DateFormatDayMonth">DD MON (21 DEC)</string>
+    <string id="DateFormatWeekdayDay">DAY DD (MON 21)</string>
+    <string id="ShowProgressBarTitle">Show progress bar</string>
+    <string id="LicenseKeyTitle">Pro license key</string>
+    <string id="LicenseKeyPrompt">Enter your Pro license key</string>
+    <string id="ProSettingsTitle">Pro settings</string>
+    <string id="ProSettingsDescription">Customize the watch face with an active Pro license</string>
+    <string id="ThemeStyleTitle">Theme</string>
+    <string id="ThemeDark">Dark</string>
+    <string id="ThemeLight">Light (Inverted)</string>
+    <string id="SubscreenFieldTitle">Small screen field</string>
+    <string id="BottomLeftFieldTitle">Bottom left field</string>
+    <string id="BottomRightFieldTitle">Bottom right field</string>
+    <string id="FieldSteps">Steps</string>
+    <string id="FieldHeartRate">Heart rate</string>
+    <string id="FieldBattery">Battery %</string>
+    <string id="FieldCalories">Calories</string>
+    <string id="FieldDistance">Distance</string>
+    <string id="FieldAltitude">Altitude</string>
+    <string id="FieldNotifications">Notifications</string>
+    <string id="FieldEmpty">Empty</string>
+    <string id="ProgressBarSourceTitle">Progress bar shows</string>
+    <string id="ProgressSteps">Steps</string>
+    <string id="ProgressBattery">Battery</string>
+    <string id="LayoutStyleTitle">Layout</string>
+    <string id="LayoutTactical">Tactical</string>
+    <string id="LayoutMinimal">Minimal</string>
+
 </strings>

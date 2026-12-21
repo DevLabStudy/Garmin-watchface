@@ -1,0 +1,23 @@
+[ @file = "C:\Users\tobia\Garmin-watchface\source\Edition.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Lang,1,14,18]; ]
+import Toybox.Lang;
+[ @file = "C:\Users\tobia\Garmin-watchface\source\Edition.mc"; @line = 3; @symbol_moduledef = [Edition,3,7,14]; ]
+module Edition {
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\Edition.mc"; @line = 3; ]
+    <init> {
+    }
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\Edition.mc"; @line = 4; @symbol_functiondef = [isPremium,4,13,22]; @symbol_return<0> = [Boolean,4,28,35]; ]
+    function isPremium() as Boolean {
+C__Users_tobia_Garmin_watchface_source_Edition_mc_4_36_6_4_start:
+[ "C:\Users\tobia\Garmin-watchface\source\Edition.mc" 5 8 ]
+        symbol [ LicenseService %tmp.2 5 15 29 ];
+        %tmp.2 = getv ? :LicenseService;
+        symbol [ isPremium %tmp.3 5 30 39 ];
+        %tmp.3 = getv function %tmp.2 :isPremium;
+        %tmp.4 = invoke %tmp.2 %tmp.3();
+        ret %tmp.4;
+C__Users_tobia_Garmin_watchface_source_Edition_mc_4_36_6_4_stop:
+    }
+}
+[ @file = "C:\Users\tobia\Garmin-watchface\source\Edition.mc"; @line = 1; ]
+<init> {
+}

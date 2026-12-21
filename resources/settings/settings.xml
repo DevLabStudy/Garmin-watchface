@@ -1,17 +1,69 @@
 ﻿<resources>
     <settings>
-        <setting propertyKey="@Properties.Background" title="@Strings.SetBackground">
-            <settingConfig type="list">
-                <listEntry value="0">@Strings.BgBlack</listEntry>
-                <listEntry value="1">@Strings.BgWhite</listEntry>
-            </settingConfig>
-        </setting>
-        <setting propertyKey="@Properties.TimeFormat" title="@Strings.SetTimeFormat">
-            <settingConfig type="list">
-                <listEntry value="0">@Strings.TfAuto</listEntry>
-                <listEntry value="1">@Strings.Tf12</listEntry>
-                <listEntry value="2">@Strings.Tf24</listEntry>
-            </settingConfig>
-        </setting>
+        <group id="FreeSettings" title="@Strings.FreeSettingsTitle" description="@Strings.FreeSettingsDescription">
+            <setting propertyKey="@Properties.useLeadingZero" title="@Strings.UseLeadingZeroTitle">
+                <settingConfig type="boolean" />
+            </setting>
+            <setting propertyKey="@Properties.dateFormat" title="@Strings.DateFormatTitle">
+                <settingConfig type="list">
+                    <listEntry value="0">@Strings.DateFormatDayMonth</listEntry>
+                    <listEntry value="1">@Strings.DateFormatWeekdayDay</listEntry>
+                </settingConfig>
+            </setting>
+            <setting propertyKey="@Properties.showProgressBar" title="@Strings.ShowProgressBarTitle">
+                <settingConfig type="boolean" />
+            </setting>
+            <setting propertyKey="@Properties.licenseKey" title="@Strings.LicenseKeyTitle" prompt="@Strings.LicenseKeyPrompt">
+                <settingConfig type="alphaNumeric" />
+            </setting>
+        </group>
+        <group id="ProSettings" title="@Strings.ProSettingsTitle" description="@Strings.ProSettingsDescription" enableIfTrue="isPremium">
+            <setting propertyKey="@Properties.themeStyle" title="@Strings.ThemeStyleTitle">
+                <settingConfig type="list">
+                    <listEntry value="0">@Strings.ThemeDark</listEntry>
+                    <listEntry value="1">@Strings.ThemeLight</listEntry>
+                </settingConfig>
+            </setting>
+            <setting propertyKey="@Properties.subscreenField" title="@Strings.SubscreenFieldTitle">
+                <settingConfig type="list">
+                    <listEntry value="0">@Strings.FieldBattery</listEntry>
+                    <listEntry value="1">@Strings.FieldHeartRate</listEntry>
+                    <listEntry value="2">@Strings.FieldNotifications</listEntry>
+                    <listEntry value="3">@Strings.FieldEmpty</listEntry>
+                </settingConfig>
+            </setting>
+            <setting propertyKey="@Properties.bottomLeftField" title="@Strings.BottomLeftFieldTitle">
+                <settingConfig type="list">
+                    <listEntry value="0">@Strings.FieldSteps</listEntry>
+                    <listEntry value="1">@Strings.FieldHeartRate</listEntry>
+                    <listEntry value="2">@Strings.FieldBattery</listEntry>
+                    <listEntry value="3">@Strings.FieldCalories</listEntry>
+                    <listEntry value="4">@Strings.FieldDistance</listEntry>
+                    <listEntry value="5">@Strings.FieldAltitude</listEntry>
+                </settingConfig>
+            </setting>
+            <setting propertyKey="@Properties.bottomRightField" title="@Strings.BottomRightFieldTitle">
+                <settingConfig type="list">
+                    <listEntry value="0">@Strings.FieldSteps</listEntry>
+                    <listEntry value="1">@Strings.FieldHeartRate</listEntry>
+                    <listEntry value="2">@Strings.FieldBattery</listEntry>
+                    <listEntry value="3">@Strings.FieldCalories</listEntry>
+                    <listEntry value="4">@Strings.FieldDistance</listEntry>
+                    <listEntry value="5">@Strings.FieldAltitude</listEntry>
+                </settingConfig>
+            </setting>
+            <setting propertyKey="@Properties.progressBarSource" title="@Strings.ProgressBarSourceTitle">
+                <settingConfig type="list">
+                    <listEntry value="0">@Strings.ProgressSteps</listEntry>
+                    <listEntry value="1">@Strings.ProgressBattery</listEntry>
+                </settingConfig>
+            </setting>
+            <setting propertyKey="@Properties.layoutStyle" title="@Strings.LayoutStyleTitle">
+                <settingConfig type="list">
+                    <listEntry value="0">@Strings.LayoutTactical</listEntry>
+                    <listEntry value="1">@Strings.LayoutMinimal</listEntry>
+                </settingConfig>
+            </setting>
+        </group>
     </settings>
 </resources>

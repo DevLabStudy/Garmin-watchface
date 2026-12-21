@@ -10,6 +10,7 @@ class DARKTECHWATCHFACEApp extends Application.AppBase {
 
     // onStart() is called on application start up
     function onStart(state as Dictionary?) as Void {
+        LicenseService.initialize();
     }
 
     // onStop() is called when your application is exiting
@@ -23,6 +24,7 @@ class DARKTECHWATCHFACEApp extends Application.AppBase {
 
     // New app settings have been received so trigger a UI update
     function onSettingsChanged() as Void {
+        LicenseService.onSettingsChanged();
         WatchUi.requestUpdate();
     }
 

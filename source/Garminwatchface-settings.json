@@ -1,0 +1,96 @@
+{
+  "settings" : [ {
+    "key" : "Background",
+    "valueType" : "number",
+    "defaultValue" : 0,
+    "configTitle" : "SetBackground",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "BgBlack",
+      "value" : 0
+    }, {
+      "display" : "BgWhite",
+      "value" : 1
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "TimeFormat",
+    "valueType" : "number",
+    "defaultValue" : 0,
+    "configTitle" : "SetTimeFormat",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "TfAuto",
+      "value" : 0
+    }, {
+      "display" : "Tf12",
+      "value" : 1
+    }, {
+      "display" : "Tf24",
+      "value" : 2
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  } ],
+  "supportsLiveValidation" : false,
+  "languages" : {
+    "valyrian" : {
+      "SlBatDays" : "Battery days",
+      "ColorBlue" : "Blue",
+      "BackgroundColorTitle" : "Background Color",
+      "SlHr" : "Heart rate",
+      "ThIce" : "Ice",
+      "SlDist" : "Distance",
+      "SetBackground" : "Background",
+      "Df1" : "SUN 04.10",
+      "Df0" : "SUN 04 OCT",
+      "AppName" : "DARKTECHWATCHFACE",
+      "Df3" : "04OCT26",
+      "SetTimeFormat" : "Time format",
+      "TfMil" : "Military (HHMM)",
+      "SetDate" : "Date format",
+      "Df2" : "SUN 10/04",
+      "ColorRed" : "Red",
+      "Tf12" : "12-hour",
+      "ThClassic" : "Classic",
+      "SlSteps" : "Steps",
+      "SlCal" : "Calories",
+      "ThFire" : "Fire",
+      "SecHidden" : "Hidden",
+      "ColorWhite" : "White",
+      "BgWhite" : "White",
+      "SetSeconds" : "Seconds dot (round screens)",
+      "ColorLightGray" : "Light Gray",
+      "ThMono" : "Mono",
+      "ColorDarkGray" : "Dark Gray",
+      "ThGold" : "Gold",
+      "MilitaryFormatTitle" : "Military Format for 24 Hour Time",
+      "ColorBlack" : "Black",
+      "BgBlack" : "Black",
+      "SecShown" : "Shown",
+      "SetSlotD" : "Extra row right (square screens and Instinct)",
+      "SetSlotA" : "Field 1 (below time / bottom left)",
+      "SetSlotC" : "Extra row left (square screens and Instinct)",
+      "SetSlotB" : "Field 2 (second line / bottom right)",
+      "TfAuto" : "Auto (watch setting)",
+      "ForegroundColorTitle" : "Foreground Color",
+      "Tf24" : "24-hour",
+      "SlOff" : "Off",
+      "SlFloors" : "Floors climbed",
+      "SetTheme" : "Color theme"
+    }
+  }
+}

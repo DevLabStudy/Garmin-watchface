@@ -1,0 +1,11 @@
+[ @file = "C:\Users\tobia\Garmin-watchface\source\Edition.mc"; @line = 1; @symbol_moduledef = [Edition,1,7,14]; ]
+module Edition {
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\Edition.mc"; @line = 1; ]
+    <init> {
+    }
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\Edition.mc"; @line = 2; @position = 10; @symbol_constdef = [PREMIUM,2,10,17]; ]
+    const PREMIUM = false;
+}
+[ @file = "C:\Users\tobia\Garmin-watchface\source\Edition.mc"; @line = 1; ]
+<init> {
+}

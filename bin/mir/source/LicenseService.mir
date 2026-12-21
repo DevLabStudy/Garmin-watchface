@@ -1,0 +1,525 @@
+[ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [Application,1,13,24]; ]
+using Toybox.Application;
+[ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [Communications,2,13,27]; ]
+using Toybox.Communications;
+[ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [Lang,3,14,18]; ]
+import Toybox.Lang;
+[ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 4; @symbol_usingdef<0> = [Toybox,4,6,12]; @symbol_usingdef<1> = [System,4,13,19]; ]
+using Toybox.System;
+[ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 5; @symbol_usingdef<0> = [Toybox,5,6,12]; @symbol_usingdef<1> = [WatchUi,5,13,20]; ]
+using Toybox.WatchUi;
+[ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 7; @symbol_classdef = [LicenseResponseHandler,7,6,28]; ]
+class LicenseResponseHandler {
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 7; ]
+    <init> {
+    }
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 7; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 8; @symbol_functiondef = [onResponse,8,13,23]; @symbol_param<0> = [responseCode,8,24,36]; @symbol_param<1> = [data,8,38,42]; @symbol_param<2> = [context,8,44,51]; ]
+    function onResponse(responseCode, data, context) as Void {
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_8_61_10_4_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 9 8 ]
+        symbol [ LicenseService %tmp.2 9 8 22 ];
+        %tmp.2 = getv ? :LicenseService;
+        symbol [ onLicenseResponse %tmp.3 9 23 40 ];
+        %tmp.3 = getv function %tmp.2 :onLicenseResponse;
+        %tmp.4 = lgetv %responseCode;
+        symbol [ responseCode %tmp.4 9 41 53 ];
+        %tmp.5 = lgetv %data;
+        symbol [ data %tmp.5 9 55 59 ];
+        %tmp.6 = lgetv %context;
+        symbol [ context %tmp.6 9 61 68 ];
+        invoke %tmp.2 %tmp.3(%tmp.4, %tmp.5, %tmp.6);
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_8_61_10_4_stop:
+    }
+}
+[ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 13; @symbol_moduledef = [LicenseService,13,7,21]; ]
+module LicenseService {
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 13; ]
+    <init> {
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 20 8 ]
+        symbol [ LicenseResponseHandler %tmp.10 20 31 53 ];
+        %tmp.10 = getv ? :LicenseResponseHandler;
+        %tmp.7 = newc %tmp.10 ();
+        putv self :_responseHandler %tmp.7;
+    }
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 14; @position = 10; @symbol_constdef = [SUPABASE_FUNCTION_URL,14,10,31]; ]
+    const SUPABASE_FUNCTION_URL = "https://YOUR_PROJECT_REF.supabase.co/functions/v1/verify-license";
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 15; @position = 10; @symbol_constdef = [SUPABASE_ANON_KEY,15,10,27]; ]
+    const SUPABASE_ANON_KEY = "REPLACE_WITH_SUPABASE_ANON_KEY";
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 17; @position = 8; @symbol_vardef = [_isPremium,17,8,18]; ]
+    var _isPremium = false;
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 18; @position = 8; @symbol_vardef = [_lastLicenseKey,18,8,23]; ]
+    var _lastLicenseKey = "";
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 19; @position = 8; @symbol_vardef = [_requestToken,19,8,21]; ]
+    var _requestToken = 0;
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 20; @position = 8; @symbol_vardef = [_responseHandler,20,8,24]; ]
+    var _responseHandler;
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 22; @symbol_functiondef = [isPremium,22,13,22]; @symbol_return<0> = [Boolean,22,28,35]; ]
+    function isPremium() as Boolean {
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_22_36_24_4_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 23 8 ]
+        symbol [ _isPremium %tmp.2 23 15 25 ];
+        %tmp.2 = getv ? :_isPremium;
+        ret %tmp.2;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_22_36_24_4_stop:
+    }
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 26; @symbol_functiondef = [initialize,26,13,23]; ]
+    function initialize() as Void {
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_26_34_33_4_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 27 8 ]
+        [ "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_26_34_33_4_start" "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_26_34_33_4_stop" ]
+        %storedValue.1 = local;
+        symbol [ storedValue %storedValue.1 27 12 23 ];
+        symbol [ Application %tmp.1 27 26 37 ];
+        %tmp.1 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.2 27 38 45 ];
+        %tmp.2 = getv %tmp.1 :Storage;
+        symbol [ getValue %tmp.3 27 46 54 ];
+        %tmp.3 = getv function %tmp.2 :getValue;
+        %tmp.4 = "licenseIsPremium";
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        lputv %storedValue.1 %tmp.5;
+        symbol [ storedValue %storedValue.1 27 12 23 ];
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 28 8 ]
+        %tmp.6 = lgetv %storedValue.1;
+        symbol [ storedValue %tmp.6 28 21 32 ];
+        %tmp.7 = true;
+        %tmp.8 = eq %tmp.6 %tmp.7;
+        symbol [ _isPremium ? 28 8 18 ];
+        putv self :_isPremium %tmp.8;
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 29 8 ]
+        %tmp.9 = self;
+        symbol [ currentLicenseKey %tmp.10 29 26 43 ];
+        %tmp.10 = getv function %tmp.9 :currentLicenseKey;
+        %tmp.11 = invoke %tmp.9 %tmp.10();
+        symbol [ _lastLicenseKey ? 29 8 23 ];
+        putv self :_lastLicenseKey %tmp.11;
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 30 8 ]
+        symbol [ _requestToken %tmp.12 30 8 21 ];
+        %tmp.12 = getv self :_requestToken;
+        %tmp.13 = 1;
+        %tmp.14 = add %tmp.12 %tmp.13;
+        symbol [ _requestToken ? 30 8 21 ];
+        putv self :_requestToken dup %tmp.14;
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 31 8 ]
+        %tmp.15 = self;
+        symbol [ updatePremium %tmp.16 31 8 21 ];
+        %tmp.16 = getv function %tmp.15 :updatePremium;
+        %tmp.17 = false;
+        invoke %tmp.15 %tmp.16(%tmp.17);
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 32 8 ]
+        %tmp.18 = self;
+        symbol [ verifyLicense %tmp.19 32 8 21 ];
+        %tmp.19 = getv function %tmp.18 :verifyLicense;
+        symbol [ _lastLicenseKey %tmp.21 32 22 37 ];
+        %tmp.21 = getv ? :_lastLicenseKey;
+        symbol [ _requestToken %tmp.23 32 39 52 ];
+        %tmp.23 = getv ? :_requestToken;
+        invoke %tmp.18 %tmp.19(%tmp.21, %tmp.23);
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_26_34_33_4_stop:
+    }
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 35; @symbol_functiondef = [onSettingsChanged,35,13,30]; ]
+    function onSettingsChanged() as Void {
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_35_41_45_4_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 36 8 ]
+        [ "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_35_41_45_4_start" "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_35_41_45_4_stop" ]
+        %licenseKey.1 = local;
+        symbol [ licenseKey %licenseKey.1 36 12 22 ];
+        %tmp.1 = self;
+        symbol [ currentLicenseKey %tmp.2 36 25 42 ];
+        %tmp.2 = getv function %tmp.1 :currentLicenseKey;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %licenseKey.1 %tmp.3;
+        symbol [ licenseKey %licenseKey.1 36 12 22 ];
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 37 8 ]
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_37_8_39_8_if_stmt:
+        %tmp.4 = lgetv %licenseKey.1;
+        symbol [ licenseKey %tmp.4 37 12 22 ];
+        symbol [ _lastLicenseKey %tmp.6 37 26 41 ];
+        %tmp.6 = getv ? :_lastLicenseKey;
+        %tmp.7 = eq %tmp.4 %tmp.6;
+        bf %tmp.7 @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_37_8_39_8_if_end;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_37_8_39_8_if_true:
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_37_43_39_8_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 38 12 ]
+        ret ?;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_37_43_39_8_stop:
+        goto @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_37_8_39_8_if_end;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_37_8_39_8_if_end:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 41 8 ]
+        %tmp.8 = lgetv %licenseKey.1;
+        symbol [ licenseKey %tmp.8 41 26 36 ];
+        symbol [ _lastLicenseKey ? 41 8 23 ];
+        putv self :_lastLicenseKey %tmp.8;
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 42 8 ]
+        symbol [ _requestToken %tmp.9 42 8 21 ];
+        %tmp.9 = getv self :_requestToken;
+        %tmp.10 = 1;
+        %tmp.11 = add %tmp.9 %tmp.10;
+        symbol [ _requestToken ? 42 8 21 ];
+        putv self :_requestToken dup %tmp.11;
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 43 8 ]
+        %tmp.12 = self;
+        symbol [ updatePremium %tmp.13 43 8 21 ];
+        %tmp.13 = getv function %tmp.12 :updatePremium;
+        %tmp.14 = false;
+        invoke %tmp.12 %tmp.13(%tmp.14);
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 44 8 ]
+        %tmp.15 = self;
+        symbol [ verifyLicense %tmp.16 44 8 21 ];
+        %tmp.16 = getv function %tmp.15 :verifyLicense;
+        %tmp.17 = lgetv %licenseKey.1;
+        symbol [ licenseKey %tmp.17 44 22 32 ];
+        symbol [ _requestToken %tmp.19 44 34 47 ];
+        %tmp.19 = getv ? :_requestToken;
+        invoke %tmp.15 %tmp.16(%tmp.17, %tmp.19);
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_35_41_45_4_stop:
+    }
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 47; @symbol_functiondef = [currentLicenseKey,47,13,30]; @symbol_return<0> = [String,47,36,42]; ]
+    function currentLicenseKey() as String {
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_47_43_53_4_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 48 8 ]
+        [ "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_47_43_53_4_start" "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_47_43_53_4_stop" ]
+        %value.1 = local;
+        symbol [ value %value.1 48 12 17 ];
+        symbol [ Application %tmp.1 48 20 31 ];
+        %tmp.1 = getm $.Toybox.Application;
+        symbol [ Properties %tmp.2 48 32 42 ];
+        %tmp.2 = getv %tmp.1 :Properties;
+        symbol [ getValue %tmp.3 48 43 51 ];
+        %tmp.3 = getv function %tmp.2 :getValue;
+        %tmp.4 = "licenseKey";
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        lputv %value.1 %tmp.5;
+        symbol [ value %value.1 48 12 17 ];
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 49 8 ]
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_49_8_51_8_if_stmt:
+        %tmp.6 = lgetv %value.1;
+        symbol [ value %tmp.6 49 12 17 ];
+        %tmp.7 = null;
+        %tmp.8 = eq %tmp.6 %tmp.7;
+        bf %tmp.8 @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_49_8_51_8_if_end;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_49_8_51_8_if_true:
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_49_27_51_8_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 50 12 ]
+        %tmp.9 = "";
+        ret %tmp.9;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_49_27_51_8_stop:
+        goto @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_49_8_51_8_if_end;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_49_8_51_8_if_end:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 52 8 ]
+        %tmp.10 = lgetv %value.1;
+        symbol [ value %tmp.10 52 15 20 ];
+        %tmp.11 = as %tmp.10 String;
+        symbol [ String %tmp.11 52 24 30 ];
+        ret %tmp.11;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_47_43_53_4_stop:
+    }
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 55; @symbol_functiondef = [updatePremium,55,13,26]; @symbol_param<0> = [value,55,27,32]; @symbol_param<0>_type<0> = [Boolean,55,36,43]; ]
+    function updatePremium(value as Boolean) as Void {
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_55_53_63_4_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 56 8 ]
+        [ "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_55_53_63_4_start" "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_55_53_63_4_stop" ]
+        %changed.1 = local;
+        symbol [ changed %changed.1 56 12 19 ];
+        symbol [ _isPremium %tmp.2 56 22 32 ];
+        %tmp.2 = getv ? :_isPremium;
+        %tmp.3 = lgetv %value;
+        symbol [ value %tmp.3 56 36 41 ];
+        %tmp.4 = ne %tmp.2 %tmp.3;
+        lputv %changed.1 %tmp.4;
+        symbol [ changed %changed.1 56 12 19 ];
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 57 8 ]
+        %tmp.5 = lgetv %value;
+        symbol [ value %tmp.5 57 21 26 ];
+        symbol [ _isPremium ? 57 8 18 ];
+        putv self :_isPremium %tmp.5;
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 58 8 ]
+        symbol [ Application %tmp.6 58 8 19 ];
+        %tmp.6 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.7 58 20 27 ];
+        %tmp.7 = getv %tmp.6 :Storage;
+        symbol [ setValue %tmp.8 58 28 36 ];
+        %tmp.8 = getv function %tmp.7 :setValue;
+        %tmp.9 = "licenseIsPremium";
+        %tmp.10 = lgetv %value;
+        symbol [ value %tmp.10 58 57 62 ];
+        invoke %tmp.7 %tmp.8(%tmp.9, %tmp.10);
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 59 8 ]
+        symbol [ Application %tmp.11 59 8 19 ];
+        %tmp.11 = getm $.Toybox.Application;
+        symbol [ Properties %tmp.12 59 20 30 ];
+        %tmp.12 = getv %tmp.11 :Properties;
+        symbol [ setValue %tmp.13 59 31 39 ];
+        %tmp.13 = getv function %tmp.12 :setValue;
+        %tmp.14 = "isPremium";
+        %tmp.15 = lgetv %value;
+        symbol [ value %tmp.15 59 53 58 ];
+        invoke %tmp.12 %tmp.13(%tmp.14, %tmp.15);
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 60 8 ]
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_60_8_62_8_if_stmt:
+        %tmp.16 = lgetv %changed.1;
+        symbol [ changed %tmp.16 60 12 19 ];
+        bf %tmp.16 @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_60_8_62_8_if_end;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_60_8_62_8_if_true:
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_60_21_62_8_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 61 12 ]
+        symbol [ WatchUi %tmp.17 61 12 19 ];
+        %tmp.17 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.18 61 20 33 ];
+        %tmp.18 = getv function %tmp.17 :requestUpdate;
+        invoke %tmp.17 %tmp.18();
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_60_21_62_8_stop:
+        goto @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_60_8_62_8_if_end;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_60_8_62_8_if_end:
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_55_53_63_4_stop:
+    }
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 65; @symbol_functiondef = [verifyLicense,65,13,26]; @symbol_param<0> = [licenseKey,65,27,37]; @symbol_param<0>_type<0> = [String,65,41,47]; @symbol_param<1> = [token,65,49,54]; @symbol_param<1>_type<0> = [Number,65,58,64]; ]
+    function verifyLicense(licenseKey as String, token as Number) as Void {
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_65_74_92_4_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 66 8 ]
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_66_8_68_8_if_stmt:
+        %tmp.1 = lgetv %licenseKey;
+        symbol [ licenseKey %tmp.1 66 12 22 ];
+        symbol [ length %tmp.2 66 23 29 ];
+        %tmp.2 = getv function %tmp.1 :length;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        %tmp.4 = 0;
+        %tmp.5 = eq %tmp.3 %tmp.4;
+        bf %tmp.5 @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_66_8_68_8_if_end;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_66_8_68_8_if_true:
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_66_38_68_8_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 67 12 ]
+        ret ?;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_66_38_68_8_stop:
+        goto @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_66_8_68_8_if_end;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_66_8_68_8_if_end:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 69 8 ]
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_69_8_72_8_if_stmt:
+        %tmp.6 = self;
+        symbol [ isConfigured %tmp.7 69 13 25 ];
+        %tmp.7 = getv function %tmp.6 :isConfigured;
+        %tmp.8 = invoke %tmp.6 %tmp.7();
+        %tmp.9 = not %tmp.8;
+        bf %tmp.9 @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_69_8_72_8_if_end;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_69_8_72_8_if_true:
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_69_29_72_8_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 70 12 ]
+        symbol [ System %tmp.10 70 12 18 ];
+        %tmp.10 = getm $.Toybox.System;
+        symbol [ println %tmp.11 70 19 26 ];
+        %tmp.11 = getv function %tmp.10 :println;
+        %tmp.12 = "Supabase license verification is not configured.";
+        invoke %tmp.10 %tmp.11(%tmp.12);
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 71 12 ]
+        ret ?;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_69_29_72_8_stop:
+        goto @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_69_8_72_8_if_end;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_69_8_72_8_if_end:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 74 8 ]
+        [ "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_65_74_92_4_start" "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_65_74_92_4_stop" ]
+        %headers.1 = local;
+        symbol [ headers %headers.1 74 12 19 ];
+        %tmp.13 = newd 3;
+        %tmp.14 = "Content-Type";
+        symbol [ Communications %tmp.15 75 30 44 ];
+        %tmp.15 = getm $.Toybox.Communications;
+        symbol [ REQUEST_CONTENT_TYPE_URL_ENCODED %tmp.16 75 45 77 ];
+        %tmp.16 = getv %tmp.15 :REQUEST_CONTENT_TYPE_URL_ENCODED;
+        %tmp.17 = dup %tmp.13;
+        %tmp.18 = aputv %tmp.17 %tmp.14 %tmp.16;
+        %tmp.19 = "apikey";
+        symbol [ SUPABASE_ANON_KEY %tmp.21 76 24 41 ];
+        %tmp.21 = getv ? :SUPABASE_ANON_KEY;
+        %tmp.22 = dup %tmp.18;
+        %tmp.23 = aputv %tmp.22 %tmp.19 %tmp.21;
+        %tmp.24 = "Authorization";
+        %tmp.25 = "Bearer ";
+        symbol [ SUPABASE_ANON_KEY %tmp.27 77 43 60 ];
+        %tmp.27 = getv ? :SUPABASE_ANON_KEY;
+        %tmp.28 = add %tmp.25 %tmp.27;
+        %tmp.29 = dup %tmp.23;
+        %tmp.30 = aputv %tmp.29 %tmp.24 %tmp.28;
+        lputv %headers.1 %tmp.30;
+        symbol [ headers %headers.1 74 12 19 ];
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 79 8 ]
+        [ "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_65_74_92_4_start" "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_65_74_92_4_stop" ]
+        %options.2 = local;
+        symbol [ options %options.2 79 12 19 ];
+        %tmp.31 = newd 4;
+        %tmp.33 = const :method;
+        symbol [ method %tmp.33 80 13 19 const ];
+        symbol [ Communications %tmp.34 80 23 37 ];
+        %tmp.34 = getm $.Toybox.Communications;
+        symbol [ HTTP_REQUEST_METHOD_POST %tmp.35 80 38 62 ];
+        %tmp.35 = getv %tmp.34 :HTTP_REQUEST_METHOD_POST;
+        %tmp.36 = dup %tmp.31;
+        %tmp.37 = aputv %tmp.36 %tmp.33 %tmp.35;
+        %tmp.39 = const :headers;
+        symbol [ headers %tmp.39 81 13 20 const ];
+        %tmp.40 = lgetv %headers.1;
+        symbol [ headers %tmp.40 81 24 31 ];
+        %tmp.41 = dup %tmp.37;
+        %tmp.42 = aputv %tmp.41 %tmp.39 %tmp.40;
+        %tmp.44 = const :responseType;
+        symbol [ responseType %tmp.44 82 13 25 const ];
+        symbol [ Communications %tmp.45 82 29 43 ];
+        %tmp.45 = getm $.Toybox.Communications;
+        symbol [ HTTP_RESPONSE_CONTENT_TYPE_JSON %tmp.46 82 44 75 ];
+        %tmp.46 = getv %tmp.45 :HTTP_RESPONSE_CONTENT_TYPE_JSON;
+        %tmp.47 = dup %tmp.42;
+        %tmp.48 = aputv %tmp.47 %tmp.44 %tmp.46;
+        %tmp.50 = const :context;
+        symbol [ context %tmp.50 83 13 20 const ];
+        %tmp.51 = lgetv %token;
+        symbol [ token %tmp.51 83 24 29 ];
+        %tmp.52 = dup %tmp.48;
+        %tmp.53 = aputv %tmp.52 %tmp.50 %tmp.51;
+        lputv %options.2 %tmp.53;
+        symbol [ options %options.2 79 12 19 ];
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 85 8 ]
+        [ "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_65_74_92_4_start" "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_65_74_92_4_stop" ]
+        %parameters.3 = local;
+        symbol [ parameters %parameters.3 85 12 22 ];
+        %tmp.54 = newd 1;
+        %tmp.55 = "licenseKey";
+        %tmp.56 = lgetv %licenseKey;
+        symbol [ licenseKey %tmp.56 85 42 52 ];
+        %tmp.57 = dup %tmp.54;
+        %tmp.58 = aputv %tmp.57 %tmp.55 %tmp.56;
+        lputv %parameters.3 %tmp.58;
+        symbol [ parameters %parameters.3 85 12 22 ];
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 86 8 ]
+        symbol [ Communications %tmp.59 86 8 22 ];
+        %tmp.59 = getm $.Toybox.Communications;
+        symbol [ makeWebRequest %tmp.60 86 23 37 ];
+        %tmp.60 = getv function %tmp.59 :makeWebRequest;
+        symbol [ SUPABASE_FUNCTION_URL %tmp.62 87 12 33 ];
+        %tmp.62 = getv ? :SUPABASE_FUNCTION_URL;
+        %tmp.63 = lgetv %parameters.3;
+        symbol [ parameters %tmp.63 88 12 22 ];
+        %tmp.64 = lgetv %options.2;
+        symbol [ options %tmp.64 89 12 19 ];
+        symbol [ _responseHandler %tmp.66 90 12 28 ];
+        %tmp.66 = getv ? :_responseHandler;
+        symbol [ method %tmp.67 90 29 35 ];
+        %tmp.67 = getv function %tmp.66 :method;
+        %tmp.69 = const :onResponse;
+        symbol [ onResponse %tmp.69 90 37 47 const ];
+        %tmp.70 = invoke %tmp.66 %tmp.67(%tmp.69);
+        invoke %tmp.59 %tmp.60(%tmp.62, %tmp.63, %tmp.64, %tmp.70);
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_65_74_92_4_stop:
+    }
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 94; @symbol_functiondef = [isConfigured,94,13,25]; @symbol_return<0> = [Boolean,94,31,38]; ]
+    function isConfigured() as Boolean {
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_94_39_97_4_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 95 8 ]
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_95_15_96_36_begin:
+        symbol [ SUPABASE_FUNCTION_URL %tmp.2 95 15 36 ];
+        %tmp.2 = getv ? :SUPABASE_FUNCTION_URL;
+        %tmp.3 = "https://YOUR_PROJECT_REF.supabase.co/functions/v1/verify-license";
+        %tmp.4 = ne %tmp.2 %tmp.3;
+        %tmp.5 = dup %tmp.4;
+        bf %tmp.5 @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_96_15_96_36_end;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_96_15_96_36_true:
+        symbol [ SUPABASE_ANON_KEY %tmp.7 96 15 32 ];
+        %tmp.7 = getv ? :SUPABASE_ANON_KEY;
+        %tmp.8 = "REPLACE_WITH_SUPABASE_ANON_KEY";
+        %tmp.9 = ne %tmp.7 %tmp.8;
+        %tmp.10 = and %tmp.4 %tmp.9;
+        push %tmp.10;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_96_15_96_36_end:
+        %tmp.11 = phi [%tmp.5 @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_95_15_96_36_begin] [%tmp.10 @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_96_15_96_36_true] [%tmp.11 @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_96_15_96_36_end];
+        ret %tmp.11;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_94_39_97_4_stop:
+    }
+    [ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 99; @symbol_functiondef = [onLicenseResponse,99,13,30]; @symbol_param<0> = [responseCode,99,31,43]; @symbol_param<1> = [data,99,45,49]; @symbol_param<2> = [context,99,51,58]; ]
+    function onLicenseResponse(responseCode, data, context) as Void {
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_99_68_111_4_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 100 8 ]
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_100_8_102_8_if_stmt:
+        %tmp.1 = lgetv %context;
+        symbol [ context %tmp.1 100 12 19 ];
+        symbol [ _requestToken %tmp.3 100 23 36 ];
+        %tmp.3 = getv ? :_requestToken;
+        %tmp.4 = ne %tmp.1 %tmp.3;
+        bf %tmp.4 @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_100_8_102_8_if_end;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_100_8_102_8_if_true:
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_100_38_102_8_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 101 12 ]
+        ret ?;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_100_38_102_8_stop:
+        goto @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_100_8_102_8_if_end;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_100_8_102_8_if_end:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 104 8 ]
+        [ "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_99_68_111_4_start" "C__Users_tobia_Garmin_watchface_source_LicenseService_mc_99_68_111_4_stop" ]
+        %isValid.1 = local;
+        symbol [ isValid %isValid.1 104 12 19 ];
+        %tmp.5 = false;
+        lputv %isValid.1 %tmp.5;
+        symbol [ isValid %isValid.1 104 12 19 ];
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 105 8 ]
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_105_8_109_8_if_stmt:
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_105_12_105_51_begin:
+        %tmp.6 = lgetv %responseCode;
+        symbol [ responseCode %tmp.6 105 12 24 ];
+        %tmp.7 = 200;
+        %tmp.8 = eq %tmp.6 %tmp.7;
+        bf %tmp.8 @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_105_8_109_8_if_else_false;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_105_35_105_51_true:
+        %tmp.9 = lgetv %data;
+        symbol [ data %tmp.9 105 35 39 ];
+        symbol [ Dictionary %tmp.11 105 51 61 ];
+        %tmp.11 = getv ? :Dictionary;
+        %tmp.12 = isa %tmp.9 %tmp.11;
+        push %tmp.12;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_105_35_105_51_end:
+        %tmp.13 = phi [%tmp.8 @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_105_12_105_51_begin] [%tmp.12 @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_105_35_105_51_true] [%tmp.13 @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_105_35_105_51_end];
+        bf %tmp.13 @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_105_8_109_8_if_else_false;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_105_8_109_8_if_true:
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_105_63_107_8_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 106 12 ]
+        %tmp.14 = lgetv %data;
+        symbol [ data %tmp.14 106 22 26 ];
+        %tmp.15 = as %tmp.14 { (Dictionary) };
+        %tmp.16 = "valid";
+        %tmp.17 = agetv %tmp.15 %tmp.16;
+        %tmp.18 = true;
+        %tmp.19 = eq %tmp.17 %tmp.18;
+        lputv %isValid.1 %tmp.19;
+        symbol [ isValid %isValid.1 106 12 19 ];
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_105_63_107_8_stop:
+        goto @C__Users_tobia_Garmin_watchface_source_LicenseService_mc_105_8_109_8_if_end;
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_105_8_109_8_if_else_false:
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_107_15_109_8_start:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 108 12 ]
+        symbol [ System %tmp.20 108 12 18 ];
+        %tmp.20 = getm $.Toybox.System;
+        symbol [ println %tmp.21 108 19 26 ];
+        %tmp.21 = getv function %tmp.20 :println;
+        %tmp.22 = "License verification failed with HTTP status ";
+        %tmp.23 = lgetv %responseCode;
+        symbol [ responseCode %tmp.23 108 77 89 ];
+        symbol [ toString %tmp.24 108 90 98 ];
+        %tmp.24 = getv function %tmp.23 :toString;
+        %tmp.25 = invoke %tmp.23 %tmp.24();
+        %tmp.26 = add %tmp.22 %tmp.25;
+        invoke %tmp.20 %tmp.21(%tmp.26);
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_107_15_109_8_stop:
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_105_8_109_8_if_end:
+[ "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc" 110 8 ]
+        %tmp.27 = self;
+        symbol [ updatePremium %tmp.28 110 8 21 ];
+        %tmp.28 = getv function %tmp.27 :updatePremium;
+        %tmp.29 = lgetv %isValid.1;
+        symbol [ isValid %tmp.29 110 22 29 ];
+        invoke %tmp.27 %tmp.28(%tmp.29);
+C__Users_tobia_Garmin_watchface_source_LicenseService_mc_99_68_111_4_stop:
+    }
+}
+[ @file = "C:\Users\tobia\Garmin-watchface\source\LicenseService.mc"; @line = 1; ]
+<init> {
+}

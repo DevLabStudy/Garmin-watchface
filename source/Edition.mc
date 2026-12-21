@@ -1,3 +1,7 @@
+import Toybox.Lang;
+
 module Edition {
-    const PREMIUM = false;
+    function isPremium() as Boolean {
+        return LicenseService.isPremium();
+    }
 }
