@@ -155,13 +155,18 @@ class DarkTechWatchView extends Ui.WatchFace {
     }
 
     // ---------- helpers ----------
+    function clampRatio(value) {
+        if (value < 0.0) {
+            return 0.0;
+        }
+        if (value > 1.0) {
+            return 1.0;
+        }
+        return value;
+    }
+
     function drawProgress(dc, cx, cy, r, pct, color, pen) {
-        if (pct < 0.0) {
-            pct = 0.0;
-        }
-        if (pct > 1.0) {
-            pct = 1.0;
-        }
+        pct = clampRatio(pct);
         var sweep = (pct * 360).toNumber();
         if (sweep < 1) {
             return;
@@ -254,7 +259,8 @@ class DarkTechWatchView extends Ui.WatchFace {
     }
 
     function progressValue() {
-        return (Edition.isPremium() && cfgProgressSource == 1) ? battery / 100.0 : stepsPct;
+        var value = (Edition.isPremium() && cfgProgressSource == 1) ? battery / 100.0 : stepsPct;
+        return clampRatio(value);
     }
 
     function progressColor() {
@@ -272,6 +278,52 @@ class DarkTechWatchView extends Ui.WatchFace {
             return "";
         }
         return battery.toNumber().toString() + "%";
+    }
+
+    function monoSlotLabel(id) {
+        if (id == 0) { return "STEPS"; }
+        if (id == 1) { return "HR / BPM"; }
+        if (id == 2) { return "BATTERY"; }
+        if (id == 3) { return "CAL / KCAL"; }
+        if (id == 4) { return "DISTANCE"; }
+        if (id == 5) { return "ALTITUDE"; }
+        return "";
+    }
+
+    function monoSlotValue(id) {
+        if (id == 0) { return stepsStr; }
+        if (id == 1) { return hrStr; }
+        if (id == 2) { return battery.toNumber().toString() + "%"; }
+        if (id == 3) { return calStr; }
+        if (id == 4) { return distStr; }
+        if (id == 5) { return altitudeStr; }
+        return "";
+    }
+
+    function drawMonoSlot(dc, id, x, labelY, valueY, maxWidth) {
+        dc.setColor(fg, Gfx.COLOR_TRANSPARENT);
+        dc.drawText(x, labelY, Gfx.FONT_XTINY,
+                    fitText(dc, monoSlotLabel(id), Gfx.FONT_XTINY, maxWidth),
+                    Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(x, valueY, Gfx.FONT_TINY,
+                    fitText(dc, monoSlotValue(id), Gfx.FONT_TINY, maxWidth),
+                    Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
+    }
+
+    function pickMonoTimeFont(dc, maxWidth, maxHeight) {
+        var fonts = [Gfx.FONT_NUMBER_THAI_HOT, Gfx.FONT_NUMBER_HOT,
+                     Gfx.FONT_NUMBER_MEDIUM, Gfx.FONT_NUMBER_MILD];
+        var best = Gfx.FONT_NUMBER_MILD;
+        var bestHeight = 0;
+        for (var i = 0; i < fonts.size(); i++) {
+            var height = dc.getFontHeight(fonts[i]);
+            if (height <= maxHeight && height > bestHeight &&
+                dc.getTextWidthInPixels(timeString, fonts[i]) <= maxWidth) {
+                best = fonts[i];
+                bestHeight = height;
+            }
+        }
+        return best;
     }
 
     function drawSlot(dc, id, x, y, font, just, useColor, maxWidth) {
@@ -321,10 +373,7 @@ class DarkTechWatchView extends Ui.WatchFace {
         var goal = am.stepGoal;
         stepsPct = 0.0;
         if (steps != null && goal != null && goal > 0) {
-            stepsPct = steps.toFloat() / goal;
-            if (stepsPct < 0.0) {
-                stepsPct = 0.0;
-            }
+            stepsPct = clampRatio(steps.toFloat() / goal);
         }
         stepsColor = cSteps;
         if (Edition.isPremium() && stepsPct >= 1.0) {
@@ -492,10 +541,12 @@ class DarkTechWatchView extends Ui.WatchFace {
 
         // bottom left and right fields
         var bottomY = cy + (76 * u).toNumber();
-        drawSlot(dc, cfgSlot[1], cx - 2, bottomY, Gfx.FONT_XTINY,
-                 Gfx.TEXT_JUSTIFY_LEFT, true, w * 0.42);
-        drawSlot(dc, cfgSlot[2], cx + 2, bottomY, Gfx.FONT_XTINY,
-                 Gfx.TEXT_JUSTIFY_RIGHT, true, w * 0.42);
+        var fieldPad = (w * 0.14).toNumber();
+        var fieldWidth = cx - fieldPad - 4;
+        drawSlot(dc, cfgSlot[1], fieldPad, bottomY, Gfx.FONT_XTINY,
+                 Gfx.TEXT_JUSTIFY_LEFT, true, fieldWidth);
+        drawSlot(dc, cfgSlot[2], w - fieldPad, bottomY, Gfx.FONT_XTINY,
+                 Gfx.TEXT_JUSTIFY_RIGHT, true, fieldWidth);
     }
 
     // ---------- rectangular color screens (Venu Sq) ----------
@@ -513,7 +564,7 @@ class DarkTechWatchView extends Ui.WatchFace {
         var battText = battery.toNumber().toString() + "%";
 
         // date (left) and battery (right)
-        var dateMaxWidth = w - 2 * pad - dc.getTextWidthInPixels(battText, Gfx.FONT_TINY) - 12;
+        var dateMaxWidth = w - 2 * pad - dc.getTextWidthInPixels(battText, Gfx.FONT_TINY) - 18;
         dc.setColor(dim, Gfx.COLOR_TRANSPARENT);
         dc.drawText(pad, topY, Gfx.FONT_TINY, fitText(dc, dateStr, Gfx.FONT_TINY, dateMaxWidth),
                     Gfx.TEXT_JUSTIFY_LEFT | Gfx.TEXT_JUSTIFY_VCENTER);
@@ -534,11 +585,6 @@ class DarkTechWatchView extends Ui.WatchFace {
 
         if (cfgShowProgress) {
             var value = progressValue();
-            if (value < 0.0) {
-                value = 0.0;
-            } else if (value > 1.0) {
-                value = 1.0;
-            }
             dc.setPenWidth(1);
             dc.setColor(progressColor(), Gfx.COLOR_TRANSPARENT);
             if (cfgLayout == 0) {
@@ -599,7 +645,7 @@ class DarkTechWatchView extends Ui.WatchFace {
         }
         drawBluetooth(dc, scx, scy + (sr * 0.55).toNumber(), true);
 
-        // date, left of the subscreen
+        // Date and header separator stay clear of the subscreen.
         var availW = sx - pad - 2;
         var dstr = dateStr;
         var dfont = Gfx.FONT_TINY;
@@ -610,28 +656,48 @@ class DarkTechWatchView extends Ui.WatchFace {
         dc.setColor(fg, Gfx.COLOR_TRANSPARENT);
         dc.drawText(pad, scy, dfont, dstr, Gfx.TEXT_JUSTIFY_LEFT | Gfx.TEXT_JUSTIFY_VCENTER);
 
-        // time, always below the subscreen
-        var timeFont = pickTimeFont(dc, w * 0.78);
-        var fontH = dc.getFontHeight(timeFont);
-        var timeY = (h * 0.52).toNumber();
-        var minY = sy + sh + 2 + fontH / 2;
-        if (timeY < minY) {
-            timeY = minY;
+        var tactical = cfgLayout == 0;
+        var labelH = dc.getFontHeight(Gfx.FONT_XTINY);
+        var valueH = dc.getFontHeight(Gfx.FONT_TINY);
+        var bottomMargin = (h * 0.04).toNumber();
+        var valueY = h - bottomMargin - valueH / 2;
+        var labelY = valueY - valueH / 2 - labelH / 2;
+        var separatorY = labelY - labelH / 2 - 3;
+        var barH = 6;
+        var barY = separatorY - barH - 3;
+        var headerY = scy + dc.getFontHeight(dfont) / 2 + 3;
+        var timeTop = sy + sh + 2;
+        var timeBottom = cfgShowProgress ? barY - 2 : separatorY - 2;
+        var timeFont = pickMonoTimeFont(dc, w - 2 * pad, timeBottom - timeTop);
+        var timeY = (timeTop + timeBottom) / 2;
+
+        if (tactical) {
+            dc.setPenWidth(1);
+            dc.setColor(fg, Gfx.COLOR_TRANSPARENT);
+            dc.drawLine(pad, headerY, sx - 3, headerY);
+            dc.drawLine(pad, separatorY, w - pad, separatorY);
+            dc.drawLine(w / 2, separatorY + 3, w / 2, h - bottomMargin);
         }
+
         dc.setColor(fg, Gfx.COLOR_TRANSPARENT);
         dc.drawText(w / 2, timeY, timeFont, timeString, Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
 
-        // bottom row
-        var botY = (h * 0.86).toNumber();
-        var bf = Gfx.FONT_TINY;
+        if (cfgShowProgress) {
+            var pct = progressValue();
+            var barX = pad;
+            var barW = w - 2 * pad;
+            dc.setPenWidth(1);
+            dc.drawRectangle(barX, barY, barW, barH);
+            var fillW = ((barW - 2) * pct).toNumber();
+            if (fillW > 0) {
+                dc.fillRectangle(barX + 1, barY + 1, fillW, barH - 2);
+            }
+        }
+
         var monoLeft = Edition.isPremium() ? cfgSlot[1] : cfgSlot[0];
         var monoRight = Edition.isPremium() ? cfgSlot[2] : cfgSlot[1];
-        if (dc.getTextWidthInPixels(slotText(monoLeft), bf) + dc.getTextWidthInPixels(slotText(monoRight), bf) + 3 * pad > w) {
-            bf = Gfx.FONT_XTINY;
-        }
-        drawSlot(dc, monoLeft, pad, botY, bf, Gfx.TEXT_JUSTIFY_LEFT, false,
-                 w / 2 - pad - 4);
-        drawSlot(dc, monoRight, w - pad, botY, bf, Gfx.TEXT_JUSTIFY_RIGHT, false,
-                 w / 2 - pad - 4);
+        var cellWidth = w / 2 - pad - 4;
+        drawMonoSlot(dc, monoLeft, (pad + w / 2) / 2, labelY, valueY, cellWidth);
+        drawMonoSlot(dc, monoRight, (w / 2 + w - pad) / 2, labelY, valueY, cellWidth);
     }
 }
