@@ -74,7 +74,6 @@ class DarkTechWatchView extends Ui.WatchFace {
 
     function onEnterSleep() {
         isAwake = false;
-        Ui.requestUpdate();
     }
 
     function onExitSleep() {
@@ -131,6 +130,9 @@ class DarkTechWatchView extends Ui.WatchFace {
 
     // ---------- helpers ----------
     function drawProgress(dc, cx, cy, r, pct, color, pen) {
+        if (pct < 0.0) {
+            pct = 0.0;
+        }
         if (pct > 1.0) {
             pct = 1.0;
         }
@@ -159,6 +161,29 @@ class DarkTechWatchView extends Ui.WatchFace {
             }
         }
         return Gfx.FONT_NUMBER_MILD;
+    }
+
+    function fitText(dc, text, font, maxWidth) {
+        if (maxWidth <= 0) {
+            return "";
+        }
+        if (dc.getTextWidthInPixels(text, font) <= maxWidth) {
+            return text;
+        }
+
+        var suffix = "...";
+        if (dc.getTextWidthInPixels(suffix, font) > maxWidth) {
+            suffix = "";
+        }
+        var end = text.length();
+        while (end > 0) {
+            end--;
+            var candidate = text.substring(0, end) + suffix;
+            if (dc.getTextWidthInPixels(candidate, font) <= maxWidth) {
+                return candidate;
+            }
+        }
+        return suffix;
     }
 
     function slotText(id) {
@@ -202,12 +227,13 @@ class DarkTechWatchView extends Ui.WatchFace {
         return battColor;
     }
 
-    function drawSlot(dc, id, x, y, font, just, useColor) {
+    function drawSlot(dc, id, x, y, font, just, useColor, maxWidth) {
         if (id == 6) {
             return;
         }
+        var text = fitText(dc, slotText(id), font, maxWidth);
         dc.setColor(useColor ? slotColor(id) : fg, Gfx.COLOR_TRANSPARENT);
-        dc.drawText(x, y, font, slotText(id), just | Gfx.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(x, y, font, text, just | Gfx.TEXT_JUSTIFY_VCENTER);
     }
 
     function drawBluetooth(dc, x, y, mono) {
@@ -222,13 +248,17 @@ class DarkTechWatchView extends Ui.WatchFace {
     }
 
     // ---------- data ----------
-    function collectData() {
+    function collectData(ds) {
         clockTime = Sys.getClockTime();
-        var ds = Sys.getDeviceSettings();
 
         // battery
         var stats = Sys.getSystemStats();
         battery = stats.battery;
+        if (battery < 0) {
+            battery = 0;
+        } else if (battery > 100) {
+            battery = 100;
+        }
         battColor = cBatt;
         if (Edition.PREMIUM && cfgTheme != 4) {
             if (battery < 20) {
@@ -251,6 +281,9 @@ class DarkTechWatchView extends Ui.WatchFace {
         stepsPct = 0.0;
         if (steps != null && goal != null && goal > 0) {
             stepsPct = steps.toFloat() / goal;
+            if (stepsPct < 0.0) {
+                stepsPct = 0.0;
+            }
         }
         stepsColor = cSteps;
         if (Edition.PREMIUM && stepsPct >= 1.0) {
@@ -329,9 +362,8 @@ class DarkTechWatchView extends Ui.WatchFace {
         dc.setColor(fg, bg);
         dc.clear();
 
-        collectData();
-
         var ds = Sys.getDeviceSettings();
+        collectData(ds);
         var sub = null;
         if (Ui has :getSubscreen) {
             sub = Ui.getSubscreen();
@@ -410,7 +442,8 @@ class DarkTechWatchView extends Ui.WatchFace {
         dc.drawText(cx, cy, timeFont, timeString, Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
 
         // element directly under the clock (Slot 0)
-        drawSlot(dc, cfgSlot[0], cx, cy + (38 * u).toNumber(), Gfx.FONT_XTINY, Gfx.TEXT_JUSTIFY_CENTER, true);
+        drawSlot(dc, cfgSlot[0], cx, cy + (38 * u).toNumber(), Gfx.FONT_XTINY,
+                 Gfx.TEXT_JUSTIFY_CENTER, true, w * 0.72);
 
         // battery % and Bluetooth dot next to it
         var battText = battery.toNumber().toString() + "%";
@@ -422,12 +455,15 @@ class DarkTechWatchView extends Ui.WatchFace {
 
         // date
         dc.setColor(dim, Gfx.COLOR_TRANSPARENT);
-        dc.drawText(cx, cy - (55 * u).toNumber(), Gfx.FONT_TINY, dateStr,
+        dc.drawText(cx, cy - (55 * u).toNumber(), Gfx.FONT_TINY,
+                    fitText(dc, dateStr, Gfx.FONT_TINY, w * 0.78),
                     Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
 
         // bottom slots (Slot 1 and Slot 2)
-        drawSlot(dc, cfgSlot[1], cx, cy + (65 * u).toNumber(), Gfx.FONT_TINY, Gfx.TEXT_JUSTIFY_CENTER, true);
-        drawSlot(dc, cfgSlot[2], cx, cy + (88 * u).toNumber(), Gfx.FONT_TINY, Gfx.TEXT_JUSTIFY_CENTER, true);
+        drawSlot(dc, cfgSlot[1], cx, cy + (65 * u).toNumber(), Gfx.FONT_TINY,
+                 Gfx.TEXT_JUSTIFY_CENTER, true, w * 0.78);
+        drawSlot(dc, cfgSlot[2], cx, cy + (88 * u).toNumber(), Gfx.FONT_TINY,
+                 Gfx.TEXT_JUSTIFY_CENTER, true, w * 0.78);
     }
 
     // ---------- rectangular color screens (Venu Sq) ----------
@@ -445,8 +481,9 @@ class DarkTechWatchView extends Ui.WatchFace {
         var battText = battery.toNumber().toString() + "%";
 
         // date (left) and battery (right)
+        var dateMaxWidth = w - 2 * pad - dc.getTextWidthInPixels(battText, Gfx.FONT_TINY) - 12;
         dc.setColor(dim, Gfx.COLOR_TRANSPARENT);
-        dc.drawText(pad, topY, Gfx.FONT_TINY, dateStr,
+        dc.drawText(pad, topY, Gfx.FONT_TINY, fitText(dc, dateStr, Gfx.FONT_TINY, dateMaxWidth),
                     Gfx.TEXT_JUSTIFY_LEFT | Gfx.TEXT_JUSTIFY_VCENTER);
         dc.setColor(battColor, Gfx.COLOR_TRANSPARENT);
         dc.drawText(w - pad, topY, Gfx.FONT_TINY, battText,
@@ -460,7 +497,8 @@ class DarkTechWatchView extends Ui.WatchFace {
                     Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
 
         // element directly under the clock (Slot 0)
-        drawSlot(dc, cfgSlot[0], w / 2, (h * 0.54).toNumber(), Gfx.FONT_TINY, Gfx.TEXT_JUSTIFY_CENTER, true);
+        drawSlot(dc, cfgSlot[0], w / 2, (h * 0.54).toNumber(), Gfx.FONT_TINY,
+                 Gfx.TEXT_JUSTIFY_CENTER, true, w * 0.82);
 
         // battery bar
         dc.setPenWidth(1);
@@ -492,12 +530,15 @@ class DarkTechWatchView extends Ui.WatchFace {
 
             // extra row (Slot 2 and 3)
             var ey = (h * 0.79).toNumber();
-            drawSlot(dc, cfgSlot[2], pad, ey, Gfx.FONT_XTINY, Gfx.TEXT_JUSTIFY_LEFT, true);
-            drawSlot(dc, cfgSlot[3], w - pad, ey, Gfx.FONT_XTINY, Gfx.TEXT_JUSTIFY_RIGHT, true);
+            drawSlot(dc, cfgSlot[2], pad, ey, Gfx.FONT_XTINY, Gfx.TEXT_JUSTIFY_LEFT, true,
+                     w / 2 - pad - 4);
+            drawSlot(dc, cfgSlot[3], w - pad, ey, Gfx.FONT_XTINY, Gfx.TEXT_JUSTIFY_RIGHT, true,
+                     w / 2 - pad - 4);
         }
 
         // bottom row (Slot 1)
-        drawSlot(dc, cfgSlot[1], w / 2, (h * 0.88).toNumber(), Gfx.FONT_TINY, Gfx.TEXT_JUSTIFY_CENTER, true);
+        drawSlot(dc, cfgSlot[1], w / 2, (h * 0.88).toNumber(), Gfx.FONT_TINY,
+                 Gfx.TEXT_JUSTIFY_CENTER, true, w * 0.82);
     }
 
     // ---------- monochrome screens with subscreen (Instinct) ----------
@@ -553,9 +594,7 @@ class DarkTechWatchView extends Ui.WatchFace {
         if (dc.getTextWidthInPixels(dstr, dfont) > availW) {
             dfont = Gfx.FONT_XTINY;
         }
-        if (dc.getTextWidthInPixels(dstr, dfont) > availW) {
-            dstr = dateStr.substring(0, 6);
-        }
+        dstr = fitText(dc, dstr, dfont, availW);
         dc.setColor(fg, Gfx.COLOR_TRANSPARENT);
         dc.drawText(pad, scy, dfont, dstr, Gfx.TEXT_JUSTIFY_LEFT | Gfx.TEXT_JUSTIFY_VCENTER);
 
@@ -576,8 +615,10 @@ class DarkTechWatchView extends Ui.WatchFace {
         if (dc.getTextWidthInPixels(slotText(cfgSlot[0]), bf) + dc.getTextWidthInPixels(slotText(cfgSlot[1]), bf) + 3 * pad > w) {
             bf = Gfx.FONT_XTINY;
         }
-        drawSlot(dc, cfgSlot[0], pad, botY, bf, Gfx.TEXT_JUSTIFY_LEFT, false);
-        drawSlot(dc, cfgSlot[1], w - pad, botY, bf, Gfx.TEXT_JUSTIFY_RIGHT, false);
+        drawSlot(dc, cfgSlot[0], pad, botY, bf, Gfx.TEXT_JUSTIFY_LEFT, false,
+                 w / 2 - pad - 4);
+        drawSlot(dc, cfgSlot[1], w - pad, botY, bf, Gfx.TEXT_JUSTIFY_RIGHT, false,
+                 w / 2 - pad - 4);
 
         // premium: extra row between time and bottom row
         if (Edition.PREMIUM) {
@@ -586,8 +627,10 @@ class DarkTechWatchView extends Ui.WatchFace {
             var ey = timeY + fontH / 2 + 2 + xh / 2;
             var botTop = botY - dc.getFontHeight(bf) / 2;
             if (ey + xh / 2 <= botTop) {
-                drawSlot(dc, cfgSlot[2], pad, ey, xf, Gfx.TEXT_JUSTIFY_LEFT, false);
-                drawSlot(dc, cfgSlot[3], w - pad, ey, xf, Gfx.TEXT_JUSTIFY_RIGHT, false);
+                drawSlot(dc, cfgSlot[2], pad, ey, xf, Gfx.TEXT_JUSTIFY_LEFT, false,
+                         w / 2 - pad - 4);
+                drawSlot(dc, cfgSlot[3], w - pad, ey, xf, Gfx.TEXT_JUSTIFY_RIGHT, false,
+                         w / 2 - pad - 4);
             }
         }
     }
