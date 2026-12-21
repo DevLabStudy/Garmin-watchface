@@ -2,7 +2,6 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const supabaseUrl = Deno.env.get("SUPABASE_URL");
 const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
 
 function jsonResponse(body: { valid: boolean }, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -23,14 +22,8 @@ Deno.serve(async (request: Request): Promise<Response> => {
   if (request.method !== "POST") {
     return jsonResponse({ valid: false }, 405);
   }
-  if (!supabaseUrl || !serviceRoleKey || !anonKey) {
+  if (!supabaseUrl || !serviceRoleKey) {
     return jsonResponse({ valid: false }, 503);
-  }
-  if (
-    request.headers.get("apikey") !== anonKey ||
-    request.headers.get("authorization") !== `Bearer ${anonKey}`
-  ) {
-    return jsonResponse({ valid: false }, 401);
   }
 
   const contentType = request.headers.get("content-type") ?? "";
