@@ -1,0 +1,5 @@
+﻿<resources>
+    <drawables>
+        <bitmap id="LauncherIcon" filename="../../resources/drawables/launcher_icon.svg" scaleX="56" scaleY="56" dithering="none" />
+    </drawables>
+</resources>

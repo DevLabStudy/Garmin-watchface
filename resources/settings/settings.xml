@@ -1,4 +1,4 @@
-﻿<resources>
+<resources>
     <settings>
         <group id="FreeSettings" title="@Strings.FreeSettingsTitle" description="@Strings.FreeSettingsDescription">
             <setting propertyKey="@Properties.useLeadingZero" title="@Strings.UseLeadingZeroTitle">
@@ -17,7 +17,7 @@
                 <settingConfig type="alphaNumeric" />
             </setting>
         </group>
-        <group id="ProSettings" title="@Strings.ProSettingsTitle" description="@Strings.ProSettingsDescription" enableIfTrue="isPremium">
+        <group id="ProSettings" title="@Strings.ProSettingsTitle" description="@Strings.ProSettingsDescription">
             <setting propertyKey="@Properties.themeStyle" title="@Strings.ThemeStyleTitle">
                 <settingConfig type="list">
                     <listEntry value="0">@Strings.ThemeDark</listEntry>

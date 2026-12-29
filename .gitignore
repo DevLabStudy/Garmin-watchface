@@ -1,0 +1,10 @@
+/bin/
+*.prg
+*.iq
+*.prg.debug.xml
+*-settings.json
+*.der
+*.log
+/source/LicenseService.mc
+/source/LicenseServiceCredentials.local.mc
+.vscode/

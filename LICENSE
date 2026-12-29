@@ -1,33 +1,25 @@
-DEVLABSTUDY SOURCE-AVAILABLE MOD-FRIENDLY LICENSE (DSAL-MOD-1.0)
-Copyright (c) 2026 Tobiasz Kajzer (DevLabStudy)
-All rights reserved.
+Copyright (c) 2026 DevLabStudy. All Rights Reserved.
 
-Zasady korzystania z oprogramowania, kodu źródłowego oraz narzędzi wchodzących 
-w skład niniejszego projektu (zwanego dalej "Oprogramowaniem").
+PROPRIETARY LICENSE — ALL RIGHTS RESERVED
 
-1. UDZIELENIE LICENCJI (DOZWOLONY UŻYTEK)
-Użytkownik otrzymuje prawo do:
-- Przeglądania, analizowania, studiowania oraz modyfikowania kodu źródłowego 
-  na własny użytek (do celów edukacyjnych, prywatnych i niekomercyjnych).
-- Uruchamiania i korzystania z oryginalnych lub zmodyfikowanych wersji Oprogramowania 
-  w środowisku domowym.
+This software, its source code, compiled binaries (.prg, .iq), graphics,
+and documentation are the exclusive intellectual property of DevLabStudy.
 
-2. WARUNKI MODYFIKACJI I ZAKAZY KOMERCYJNE
-- Wszelkie modyfikacje kodu źródłowego mogą być wykorzystywane wyłącznie lokalnie 
-  lub prywatnie. Publikowanie zmodyfikowanych wersji w publicznych repozytoriach 
-  wymaga wyraźnej zgody Autora.
-- Bez uprzedniej, pisemnej zgody Autora (Tobiasz Kajzer / DevLabStudy) ZABRANIA SIĘ:
-  a) Wykorzystywania Oprogramowania (lub jego zmodyfikowanych wersji) w jakiejkolwiek 
-     działalności komercyjnej, zarobkowej lub biznesowej.
-  b) Oferowania Oprogramowania jako usługi w chmurze (SaaS), API commercial lub 
-     zarządzanego hostingu komercyjnego.
-  c) Sprzedaży, redystrybucji lub sublicencjonowania Oprogramowania w celach zarobkowych.
+You are permitted to:
+- Download and install the precompiled test releases (.prg / .iq) on your
+  personal Garmin device for non-commercial, personal evaluation and testing.
 
-3. INFORMACJE O AUTORZE
-Każda kopia Oprogramowania lub jego fragmentu musi zawierać niniejszą informację 
-o prawach autorskich oraz wskazanie Autora (Tobiasz Kajzer / DevLabStudy).
+You are NOT permitted to:
+- Copy, modify, merge, publish, distribute, sublicense, or sell copies of
+  the software or its source code, in whole or in part, without prior written
+  permission from DevLabStudy.
+- Re-upload compiled packages or modified derivatives to the Garmin Connect IQ
+  Store or any other distribution platform.
 
-4. BRAK GWARANCJI
-Oprogramowanie jest dostarczane w stanie takim, w jakim jest ("AS IS"), 
-bez jakiejkolwiek gwarancji. Autor nie ponosi odpowiedzialności za szkody wynikłe 
-z jego użytkowania.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

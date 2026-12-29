@@ -1,37 +1,48 @@
-# DARKTECH Watch Face for Garmin
+# DARKTECH Watch Face dla zegarków Garmin
 
-DARKTECH is a modern, tactical, and data-driven watch face designed for Garmin devices, combining a clean digital interface with essential daily metrics.
+> **Wersja testowa (`v1.0.0-beta`)** — pierwsze publiczne wydanie testowe. Wszystkie opcje personalizacji są odblokowane do testów. Jeśli zauważysz błąd na swoim zegarku, zgłoś go w zakładce **Issues**.
 
-## Features (Free Version)
-* Crisp and clear digital time display
-* Configurable date format and leading zero
-* Battery percentage and optional step progress indicator
-* Step counter
-* Designed for both round and rectangular Garmin displays
+Nowoczesna, taktyczna tarcza zegarka dla urządzeń Garmin, łącząca czytelny cyfrowy czas z najważniejszymi metrykami dziennymi i dedykowanym układem HUD dla serii Instinct.
 
-## Pro features
-* Dark or inverted light theme
-* Configurable subscreen and bottom metric fields
-* Selectable progress source and Tactical or Minimal layout
+## Funkcje
 
-## Project Structure
-* `source/` - Monkey C source code
-* `resources/` - App resources, graphics, and string definitions
-* `manifest.xml` - App configuration and permissions
-* `monkey.jungle` - Build configuration file
+- Wyraźny, czytelny zegar cyfrowy z opcjonalnym zerem wiodącym
+- Konfigurowalny format daty
+- Poziom baterii oraz pasek postępu (kroki lub bateria)
+- Licznik kroków, tętno, powiadomienia, kalorie, dystans i wysokość w polach danych
+- Dedykowany **taktczny HUD** z dużym zegarem i wyraźnymi etykietami na wyświetlaczach **Instinct**
+- Wybór motywu (ciemny / jasny) oraz układu (Tactical / Minimal)
+- Ostre, wektorowe ikony `LauncherIcon` dopasowane do rozdzielczości każdego zegarka (w tym 1-bitowa ikona o wysokim kontraście dla serii Instinct)
 
-## Pro license backend
+## Obsługiwane zegarki
 
-1. Apply `supabase/schema.sql` to your Supabase project and deploy the
-   `verify-license` Edge Function.
-2. Configure the function's `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and
-   `SUPABASE_SERVICE_ROLE_KEY` environment values. Keep the service-role key
-   on the server only.
-3. Replace the URL and public anon-key placeholders in
-   `source/LicenseService.mc` before building the app. Until configured,
-   license verification fails closed and the watch face stays in Free mode.
-4. Add licenses to `public.licenses` using the SHA-256 hash of the trimmed
-   license key in `key_hash`; the plaintext key is never stored in the table.
+Tarcza wspiera ponad 120 modeli zegarków Garmin, w tym m.in.:
+- **Instinct**: Instinct 2, Instinct 2S / Solar, Instinct 2X, Instinct 3, Instinct E, Instinct Crossover
+- **Fenix**: cała seria Fenix 5 (`fenix5`, `fenix5s`, `fenix5x`, `fenix5plus`, `fenix5splus`, `fenix5xplus`), Fenix 6, Fenix 7, Fenix 8, Fenix 9, Fenix E
+- **Forerunner**: 55, 165, 170, 245, 255, 265, 570, 645, 745, 935, 945, 955, 965, 970
+- **Venu / Vivoactive / MARQ / Epix / Descent / Approach / D2 / Enduro**
 
-The anon key in the watch app is public. License activation is enforced by
-the Edge Function and by the watch face's runtime Pro checks.
+## Instalacja wersji testowej (Sideload `.prg`)
+
+1. Pobierz plik `.prg` (np. `DARKTECH_instinct2s.prg` dla Instinct 2S) z sekcji **Releases**.
+2. Podłącz zegarek Garmin kablem USB do komputera.
+3. Skopiuj plik `.prg` do katalogu `GARMIN/APPS/` w pamięci zegarka.
+4. Odłącz zegarek bezpiecznie od komputera i wybierz tarczę **DARKTECH** w ustawieniach tarczy zegarka.
+
+> **Paczka `.iq`**: w wydaniu załączony jest również plik `Garmin-watchface.iq` przeznaczony do dystrybucji przez Garmin Connect IQ Store.
+
+## Budowanie ze źródeł (`monkeyc`)
+
+Wymagany jest **Garmin Connect IQ SDK** oraz własny klucz deweloperski (`developer_key.der`):
+
+```bash
+# Pojedynczy zegarek (np. Instinct 2S)
+monkeyc -d instinct2s -f monkey.jungle -o bin/DARKTECH_instinct2s.prg -y D:/developer_key -w
+
+# Paczka sklepowo-wydaniowa (.iq) dla wszystkich obsługiwanych zegarków
+monkeyc -e -r -f monkey.jungle -o bin/Garmin-watchface.iq -y D:/developer_key -w
+```
+
+## Licencja
+
+Copyright © 2026 **DevLabStudy**. Wszelkie prawa zastrzeżone (*All Rights Reserved* — szczegóły w pliku [LICENSE](LICENSE)).
