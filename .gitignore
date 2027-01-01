@@ -8,3 +8,10 @@
 /source/LicenseService.mc
 /source/LicenseServiceCredentials.local.mc
 .vscode/
+/store/screenshots/*.prg
+/store/screenshots/*.png
+/store/build/
+
+store/screenshots/gen/
+store/screenshots/external-mir/
+store/screenshots/internal-mir/

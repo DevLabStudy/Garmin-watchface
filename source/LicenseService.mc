@@ -41,14 +41,19 @@ class LicenseBackgroundDelegate extends System.ServiceDelegate {
         );
     }
 
-    function onResponse(responseCode as Number, data as Communications.ContentType?, licenseKey as Object) as Void {
+    function onResponse(responseCode as Number, data as Dictionary or String or Null, licenseKey as Object) as Void {
         var valid = false;
         if (responseCode != 200) {
             System.println("License verification failed with HTTP status " + responseCode.toString());
-        } else if (!(data instanceof Dictionary) || !(data["valid"] instanceof Boolean)) {
-            System.println("License verification returned an invalid response");
+        } else if (data instanceof Dictionary) {
+            var flag = data["valid"];
+            if (flag instanceof Boolean) {
+                valid = flag;
+            } else {
+                System.println("License verification returned an invalid response");
+            }
         } else {
-            valid = data["valid"] == true;
+            System.println("License verification returned an invalid response");
         }
         Background.exit({"licenseKey" => licenseKey, "valid" => valid});
     }
@@ -82,11 +87,11 @@ module LicenseService {
     }
 
     function currentLicenseKey() as String {
-        var value = Application.Properties.getValue("licenseKey");
-        if (value == null) {
+        var value = Application.Properties.getValue("licenseKey") as Object?;
+        if (!(value instanceof String)) {
             return "";
         }
-        return value as String;
+        return value;
     }
 
     function updatePremium(value as Boolean) as Void {

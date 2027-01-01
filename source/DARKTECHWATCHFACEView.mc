@@ -14,22 +14,6 @@ class DarkTechWatchView extends Ui.WatchFace {
     var days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
     var months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
-    // palettes per theme: [battery, steps, heart rate]
-    var darkPal = [
-        [0x00FF00, 0x00E5FF, 0xFF0000],
-        [0x00E5FF, 0x4FC3F7, 0x80D8FF],
-        [0xFF6D00, 0xFFAB00, 0xFF1744],
-        [0xFFC107, 0xFFD54F, 0xFF8F00],
-        [0xFFFFFF, 0xFFFFFF, 0xFFFFFF]
-    ];
-    var lightPal = [
-        [0x008A00, 0x007A99, 0xCC0000],
-        [0x006C99, 0x0277BD, 0x01579B],
-        [0xD84315, 0xE65100, 0xB71C1C],
-        [0xB28704, 0x8D6E00, 0xE65100],
-        [0x000000, 0x000000, 0x000000]
-    ];
-
     // settings
     var cfgLeadingZero = false;
     var cfgShowProgress = true;
@@ -42,26 +26,22 @@ class DarkTechWatchView extends Ui.WatchFace {
     var cfgLayout = 0;
     var cfgSlot = [0, 1, 3, 6];
 
-    // colors
+    // Dark Tech palette
     var bg = Gfx.COLOR_BLACK;
     var fg = Gfx.COLOR_WHITE;
-    var dim = Gfx.COLOR_LT_GRAY;
-    var track = Gfx.COLOR_DK_GRAY;
-    var cBatt = 0x00FF00;
-    var cSteps = 0x00E5FF;
-    var cHr = 0xFF0000;
-    var cGold = 0xFFAA00;
-    var cRed = 0xFF0000;
+    var dim = 0x8A94A6;
+    var track = 0x262B33;
+    var accent = 0x00D4FF;
+    var cRed = 0xFF3B30;
 
     // data refreshed on every update
     var battery = 0.0;
-    var battColor = 0x00FF00;
+    var battColor = 0x00D4FF;
     var stepsPct = 0.0;
-    var stepsColor = 0x00E5FF;
     var stepsStr = "--";
     var calStr = "--";
     var distStr = "--";
-    var altitudeStr = "-- m";
+    var altitudeStr = "--";
     var hrStr = "--";
     var notificationsStr = "0";
     var dateStr = "";
@@ -142,16 +122,12 @@ class DarkTechWatchView extends Ui.WatchFace {
         cfgSlot = [0, cfgBottomLeft, cfgBottomRight, 6];
 
         var light = Edition.isPremium() && cfgTheme == 1;
-        var pal = light ? lightPal[0] : darkPal[0];
         bg = light ? Gfx.COLOR_WHITE : Gfx.COLOR_BLACK;
         fg = light ? Gfx.COLOR_BLACK : Gfx.COLOR_WHITE;
-        dim = light ? Gfx.COLOR_DK_GRAY : Gfx.COLOR_LT_GRAY;
-        track = light ? Gfx.COLOR_LT_GRAY : Gfx.COLOR_DK_GRAY;
-        cBatt = pal[0];
-        cSteps = pal[1];
-        cHr = pal[2];
-        cGold = light ? 0xB36B00 : 0xFFAA00;
-        cRed = light ? 0xCC0000 : 0xFF0000;
+        dim = light ? 0x5A6577 : 0x8A94A6;
+        track = light ? 0xD0D7DE : 0x262B33;
+        accent = light ? 0x0077AA : 0x00D4FF;
+        cRed = light ? 0xCC0000 : 0xFF3B30;
     }
 
     // ---------- helpers ----------
@@ -163,6 +139,28 @@ class DarkTechWatchView extends Ui.WatchFace {
             return 1.0;
         }
         return value;
+    }
+
+    function drawArcSegment(dc, cx, cy, r, startDeg, spanDeg, pct, color) {
+        pct = clampRatio(pct);
+        var clockwise = spanDeg < 0;
+        var absSpan = clockwise ? -spanDeg : spanDeg;
+        var sweep = (pct * absSpan).toNumber();
+        if (sweep < 1) {
+            return;
+        }
+        if (sweep > absSpan) {
+            sweep = absSpan;
+        }
+        var endDeg = clockwise ? (startDeg - sweep) : (startDeg + sweep);
+        while (endDeg < 0) {
+            endDeg += 360;
+        }
+        while (endDeg >= 360) {
+            endDeg -= 360;
+        }
+        dc.setColor(color, Gfx.COLOR_TRANSPARENT);
+        dc.drawArc(cx, cy, r, clockwise ? Gfx.ARC_CLOCKWISE : Gfx.ARC_COUNTER_CLOCKWISE, startDeg, endDeg);
     }
 
     function drawProgress(dc, cx, cy, r, pct, color, pen) {
@@ -217,18 +215,40 @@ class DarkTechWatchView extends Ui.WatchFace {
         return suffix;
     }
 
-    function slotText(id) {
+    function slotLabel(id) {
         if (id == 0) {
-            return stepsStr + " st";
+            return "STEPS";
         }
         if (id == 1) {
-            return hrStr + " bpm";
+            return "HR";
+        }
+        if (id == 2) {
+            return "BATT";
+        }
+        if (id == 3) {
+            return "KCAL";
+        }
+        if (id == 4) {
+            return "DIST";
+        }
+        if (id == 5) {
+            return "ALT";
+        }
+        return "";
+    }
+
+    function slotValue(id) {
+        if (id == 0) {
+            return stepsStr;
+        }
+        if (id == 1) {
+            return hrStr;
         }
         if (id == 2) {
             return battery.toNumber().toString() + "%";
         }
         if (id == 3) {
-            return calStr + " kcal";
+            return calStr;
         }
         if (id == 4) {
             return distStr;
@@ -239,23 +259,60 @@ class DarkTechWatchView extends Ui.WatchFace {
         return "";
     }
 
-    function slotColor(id) {
-        if (id == 0) {
-            return stepsColor;
+    function slotValueColor(id) {
+        var val = slotValue(id);
+        if (val.equals("--")) {
+            return dim;
         }
-        if (id == 1) {
-            return cHr;
+        if (id == 0) {
+            return accent;
         }
         if (id == 2) {
             return battColor;
         }
-        if (id == 3) {
-            return cGold;
-        }
-        if (id == 4 || id == 5) {
-            return dim;
-        }
         return fg;
+    }
+
+    function drawMetricColumn(dc, id, x, labelY, valueY, maxWidth) {
+        if (id == 6) {
+            return;
+        }
+        var lbl = fitText(dc, slotLabel(id), Gfx.FONT_XTINY, maxWidth);
+        dc.setColor(dim, Gfx.COLOR_TRANSPARENT);
+        dc.drawText(x, labelY, Gfx.FONT_XTINY, lbl,
+                    Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
+
+        var rawVal = slotValue(id);
+        var valFont = (dc.getTextWidthInPixels(rawVal, Gfx.FONT_TINY) <= maxWidth)
+                      ? Gfx.FONT_TINY : Gfx.FONT_XTINY;
+        var val = fitText(dc, rawVal, valFont, maxWidth);
+        dc.setColor(slotValueColor(id), Gfx.COLOR_TRANSPARENT);
+        dc.drawText(x, valueY, valFont, val,
+                    Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
+    }
+
+    function drawMetricInline(dc, id, cx, y, maxWidth) {
+        if (id == 6) {
+            return;
+        }
+        var lbl = slotLabel(id);
+        var val = fitText(dc, slotValue(id), Gfx.FONT_XTINY, maxWidth);
+        var gap = 6;
+        var lw = dc.getTextWidthInPixels(lbl, Gfx.FONT_XTINY);
+        var vw = dc.getTextWidthInPixels(val, Gfx.FONT_XTINY);
+        if (lw + gap + vw <= maxWidth) {
+            var startX = cx - (lw + gap + vw) / 2;
+            dc.setColor(dim, Gfx.COLOR_TRANSPARENT);
+            dc.drawText(startX, y, Gfx.FONT_XTINY, lbl,
+                        Gfx.TEXT_JUSTIFY_LEFT | Gfx.TEXT_JUSTIFY_VCENTER);
+            dc.setColor(slotValueColor(id), Gfx.COLOR_TRANSPARENT);
+            dc.drawText(startX + lw + gap, y, Gfx.FONT_XTINY, val,
+                        Gfx.TEXT_JUSTIFY_LEFT | Gfx.TEXT_JUSTIFY_VCENTER);
+        } else {
+            dc.setColor(slotValueColor(id), Gfx.COLOR_TRANSPARENT);
+            dc.drawText(cx, y, Gfx.FONT_XTINY, val,
+                        Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
+        }
     }
 
     function progressValue() {
@@ -263,13 +320,9 @@ class DarkTechWatchView extends Ui.WatchFace {
         return clampRatio(value);
     }
 
-    function progressColor() {
-        return (Edition.isPremium() && cfgProgressSource == 1) ? battColor : stepsColor;
-    }
-
     function subscreenText() {
         if (cfgSubscreen == 1) {
-            return hrStr + " bpm";
+            return hrStr.equals("--") ? "--" : (hrStr + " bpm");
         }
         if (cfgSubscreen == 2) {
             return notificationsStr;
@@ -282,7 +335,7 @@ class DarkTechWatchView extends Ui.WatchFace {
 
     function monoSlotLabel(id) {
         if (id == 0) { return "STEPS"; }
-        if (id == 1) { return "HR / BPM"; }
+        if (id == 1) { return "HR"; }
         if (id == 2) { return "BATTERY"; }
         if (id == 3) { return "CAL / KCAL"; }
         if (id == 4) { return "DISTANCE"; }
@@ -326,23 +379,14 @@ class DarkTechWatchView extends Ui.WatchFace {
         return best;
     }
 
-    function drawSlot(dc, id, x, y, font, just, useColor, maxWidth) {
-        if (id == 6) {
-            return;
-        }
-        var text = fitText(dc, slotText(id), font, maxWidth);
-        dc.setColor(useColor ? slotColor(id) : fg, Gfx.COLOR_TRANSPARENT);
-        dc.drawText(x, y, font, text, just | Gfx.TEXT_JUSTIFY_VCENTER);
-    }
-
     function drawBluetooth(dc, x, y, mono) {
         if (connected) {
-            dc.setColor(mono ? fg : Gfx.COLOR_BLUE, Gfx.COLOR_TRANSPARENT);
-            dc.fillCircle(x, y, mono ? 2 : 4);
+            dc.setColor(mono ? fg : accent, Gfx.COLOR_TRANSPARENT);
+            dc.fillCircle(x, y, mono ? 2 : 3);
         } else if (!mono) {
             dc.setPenWidth(1);
             dc.setColor(track, Gfx.COLOR_TRANSPARENT);
-            dc.drawCircle(x, y, 4);
+            dc.drawCircle(x, y, 3);
         }
     }
 
@@ -350,7 +394,7 @@ class DarkTechWatchView extends Ui.WatchFace {
     function collectData(ds) {
         clockTime = Sys.getClockTime();
 
-        // battery
+        // battery: red ONLY below 20%, otherwise accent cyan
         var stats = Sys.getSystemStats();
         battery = stats.battery;
         if (battery < 0) {
@@ -358,14 +402,7 @@ class DarkTechWatchView extends Ui.WatchFace {
         } else if (battery > 100) {
             battery = 100;
         }
-        battColor = cBatt;
-        if (Edition.isPremium()) {
-            if (battery < 20) {
-                battColor = cRed;
-            } else if (battery < 50 && cfgTheme == 0) {
-                battColor = 0xFFD600;
-            }
-        }
+        battColor = (battery < 20) ? cRed : accent;
 
         // activity
         var am = ActivityMonitor.getInfo();
@@ -374,10 +411,6 @@ class DarkTechWatchView extends Ui.WatchFace {
         stepsPct = 0.0;
         if (steps != null && goal != null && goal > 0) {
             stepsPct = clampRatio(steps.toFloat() / goal);
-        }
-        stepsColor = cSteps;
-        if (Edition.isPremium() && stepsPct >= 1.0) {
-            stepsColor = cGold;
         }
         stepsStr = (steps != null) ? steps.toString() : "--";
         calStr = (am.calories != null) ? am.calories.toString() : "--";
@@ -390,14 +423,14 @@ class DarkTechWatchView extends Ui.WatchFace {
                 distStr = (dist / 100000.0).format("%.1f") + " km";
             }
         } else {
-            distStr = "-- km";
+            distStr = "--";
         }
 
         // heart rate
         var ai = Activity.getActivityInfo();
         var hr = (ai != null) ? ai.currentHeartRate : null;
         hrStr = (hr != null) ? hr.toString() : "--";
-        altitudeStr = "-- m";
+        altitudeStr = "--";
         if (ai != null && ai has :altitude && ai.altitude != null) {
             if (ds.distanceUnits == Sys.UNIT_STATUTE) {
                 altitudeStr = (ai.altitude * 3.28084).format("%.0f") + " ft";
@@ -470,37 +503,40 @@ class DarkTechWatchView extends Ui.WatchFace {
         var cx = w / 2;
         var cy = h / 2;
         var u = h / 260.0;
-        var r1 = (w < h ? cx : cy) - 5;
-        var r2 = r1 - 11;
-        var tickOuter = r2 - 8;
-        var orbit = tickOuter - 14 * u;
-
-        if (cfgShowProgress) {
-            dc.setPenWidth(6);
-            dc.setColor(track, Gfx.COLOR_TRANSPARENT);
-            dc.drawCircle(cx, cy, r1);
-            drawProgress(dc, cx, cy, r1, progressValue(), progressColor(), 6);
-
+        var rArc = (w < h ? cx : cy) - (6 * u).toNumber();
+        var arcPen = (4 * u).toNumber();
+        if (arcPen < 3) {
+            arcPen = 3;
         }
 
+        // Perimeter progress arcs: top = battery, bottom = steps
+        if (cfgShowProgress) {
+            dc.setPenWidth(arcPen);
+            drawArcSegment(dc, cx, cy, rArc, 135, -90, 1.0, track);
+            drawArcSegment(dc, cx, cy, rArc, 135, -90, battery / 100.0, battColor);
+
+            drawArcSegment(dc, cx, cy, rArc, 225, 90, 1.0, track);
+            drawArcSegment(dc, cx, cy, rArc, 225, 90, stepsPct, accent);
+        }
+
+        // Subtle side index marks at 9 and 3 o'clock for structural balance
+        var tickOut = rArc;
+        var tickIn = rArc - (6 * u).toNumber();
+        dc.setPenWidth(2);
+        dc.setColor(track, Gfx.COLOR_TRANSPARENT);
+        dc.drawLine(cx - tickOut, cy, cx - tickIn, cy);
+        dc.drawLine(cx + tickIn, cy, cx + tickOut, cy);
+
         if (Edition.isPremium() && cfgLayout == 0) {
+            var tickOuter = rArc - (7 * u).toNumber();
+            var orbit = tickOuter - (10 * u).toNumber();
             for (var i = 0; i < 12; i++) {
                 var a = i * 30 * Math.PI / 180.0;
                 var s = Math.sin(a);
                 var c = Math.cos(a);
-                var rIn = tickOuter - 6 * u;
-                var pen = 2;
-                var tickColor = dim;
-                if (i % 3 == 0) {
-                    rIn = tickOuter - 11 * u;
-                    pen = 3;
-                    tickColor = fg;
-                }
-                if (i == 0) {
-                    tickColor = Gfx.COLOR_ORANGE;
-                }
-                dc.setPenWidth(pen);
-                dc.setColor(tickColor, Gfx.COLOR_TRANSPARENT);
+                var rIn = tickOuter - ((i % 3 == 0) ? 7 : 4) * u;
+                dc.setPenWidth((i % 3 == 0) ? 2 : 1);
+                dc.setColor((i == 0) ? accent : ((i % 3 == 0) ? dim : track), Gfx.COLOR_TRANSPARENT);
                 dc.drawLine((cx + rIn * s).toNumber(), (cy - rIn * c).toNumber(),
                             (cx + tickOuter * s).toNumber(), (cy - tickOuter * c).toNumber());
             }
@@ -508,101 +544,123 @@ class DarkTechWatchView extends Ui.WatchFace {
             if (isAwake) {
                 var sa = clockTime.sec * 6 * Math.PI / 180.0;
                 var dotR = (3 * u).toNumber();
-                if (dotR < 3) {
-                    dotR = 3;
+                if (dotR < 2) {
+                    dotR = 2;
                 }
-                dc.setColor(cRed, Gfx.COLOR_TRANSPARENT);
+                dc.setColor(accent, Gfx.COLOR_TRANSPARENT);
                 dc.fillCircle((cx + orbit * Math.sin(sa)).toNumber(), (cy - orbit * Math.cos(sa)).toNumber(), dotR);
             }
         }
 
-        // time
-        var timeFont = pickTimeFont(dc, w * 0.62);
-        dc.setColor(fg, Gfx.COLOR_TRANSPARENT);
-        dc.drawText(cx, cy, timeFont, timeString, Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
-
-        // element directly under the clock (Slot 0)
-        drawSlot(dc, cfgSlot[0], cx, cy + (38 * u).toNumber(), Gfx.FONT_XTINY,
-                 Gfx.TEXT_JUSTIFY_CENTER, true, w * 0.72);
-
-        // battery % and Bluetooth dot next to it
+        // Battery % + Bluetooth dot (top, cleanly below top battery arc)
         var battText = battery.toNumber().toString() + "%";
-        var battY = cy - (80 * u).toNumber();
+        var battY = cy - (94 * u).toNumber();
         dc.setColor(battColor, Gfx.COLOR_TRANSPARENT);
         dc.drawText(cx, battY, Gfx.FONT_XTINY, battText,
                     Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
-        drawBluetooth(dc, cx + dc.getTextWidthInPixels(battText, Gfx.FONT_XTINY) / 2 + 10, battY, false);
+        drawBluetooth(dc, cx + dc.getTextWidthInPixels(battText, Gfx.FONT_XTINY) / 2 + 9, battY, false);
 
-        // date
+        // Date (cool slate gray)
         dc.setColor(dim, Gfx.COLOR_TRANSPARENT);
-        dc.drawText(cx, cy - (55 * u).toNumber(), Gfx.FONT_TINY,
-                    fitText(dc, dateStr, Gfx.FONT_TINY, w * 0.78),
+        dc.drawText(cx, cy - (70 * u).toNumber(), Gfx.FONT_TINY,
+                    fitText(dc, dateStr, Gfx.FONT_TINY, (w * 0.68).toNumber()),
                     Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
 
-        // bottom left and right fields
-        var bottomY = cy + (76 * u).toNumber();
-        var fieldPad = (w * 0.14).toNumber();
-        var fieldWidth = cx - fieldPad - 4;
-        drawSlot(dc, cfgSlot[1], fieldPad, bottomY, Gfx.FONT_XTINY,
-                 Gfx.TEXT_JUSTIFY_LEFT, true, fieldWidth);
-        drawSlot(dc, cfgSlot[2], w - fieldPad, bottomY, Gfx.FONT_XTINY,
-                 Gfx.TEXT_JUSTIFY_RIGHT, true, fieldWidth);
+        // Time (slightly above center to give wide chord room for lower metrics)
+        var timeY = cy - (18 * u).toNumber();
+        var timeFont = pickTimeFont(dc, (w * 0.68).toNumber());
+        dc.setColor(fg, Gfx.COLOR_TRANSPARENT);
+        dc.drawText(cx, timeY, timeFont, timeString,
+                    Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
+
+        // Thin structural dividers separating time from bottom metrics
+        var divY = cy + (20 * u).toNumber();
+        var divHalf = (78 * u).toNumber();
+        dc.setPenWidth(1);
+        dc.setColor(track, Gfx.COLOR_TRANSPARENT);
+        dc.drawLine(cx - divHalf, divY, cx + divHalf, divY);
+        dc.drawLine(cx, divY + (6 * u).toNumber(), cx, cy + (64 * u).toNumber());
+
+        // Bottom-left and bottom-right metrics (inset well inside the circular safe zone)
+        var colOffset = (42 * u).toNumber();
+        var colMaxW = (72 * u).toNumber();
+        var labelY = cy + (34 * u).toNumber();
+        var valueY = cy + (54 * u).toNumber();
+        drawMetricColumn(dc, cfgSlot[1], cx - colOffset, labelY, valueY, colMaxW);
+        drawMetricColumn(dc, cfgSlot[2], cx + colOffset, labelY, valueY, colMaxW);
+
+        // Bottom-center steps readout above the bottom steps arc
+        drawMetricInline(dc, cfgSlot[0], cx, cy + (84 * u).toNumber(), (w * 0.56).toNumber());
     }
 
     // ---------- rectangular color screens (Venu Sq) ----------
     function drawRect(dc) {
         var w = dc.getWidth();
         var h = dc.getHeight();
-        var pad = (w * 0.06).toNumber();
+        var pad = (w * 0.07).toNumber();
         var barW = w - 2 * pad;
-        var barH = (h * 0.06).toNumber();
-        if (barH < 6) {
-            barH = 6;
+        var barH = (h * 0.02).toNumber();
+        if (barH < 3) {
+            barH = 3;
         }
-        var barY = (h * 0.63).toNumber();
         var topY = (h * 0.10).toNumber();
         var battText = battery.toNumber().toString() + "%";
 
-        // date (left) and battery (right)
-        var dateMaxWidth = w - 2 * pad - dc.getTextWidthInPixels(battText, Gfx.FONT_TINY) - 18;
+        // Top row: date (left) and battery + BT dot (right)
+        var battW = dc.getTextWidthInPixels(battText, Gfx.FONT_TINY);
+        var dateMaxW = w - 2 * pad - battW - 20;
         dc.setColor(dim, Gfx.COLOR_TRANSPARENT);
-        dc.drawText(pad, topY, Gfx.FONT_TINY, fitText(dc, dateStr, Gfx.FONT_TINY, dateMaxWidth),
+        dc.drawText(pad, topY, Gfx.FONT_TINY, fitText(dc, dateStr, Gfx.FONT_TINY, dateMaxW),
                     Gfx.TEXT_JUSTIFY_LEFT | Gfx.TEXT_JUSTIFY_VCENTER);
         dc.setColor(battColor, Gfx.COLOR_TRANSPARENT);
         dc.drawText(w - pad, topY, Gfx.FONT_TINY, battText,
                     Gfx.TEXT_JUSTIFY_RIGHT | Gfx.TEXT_JUSTIFY_VCENTER);
-        drawBluetooth(dc, w - pad - dc.getTextWidthInPixels(battText, Gfx.FONT_TINY) - 10, topY, false);
+        drawBluetooth(dc, w - pad - battW - 10, topY, false);
 
-        // time
-        var timeFont = pickTimeFont(dc, w * 0.80);
-        dc.setColor(fg, Gfx.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, (h * 0.38).toNumber(), timeFont, timeString,
-                    Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
-
-        // element directly under the clock (Slot 0)
-        drawSlot(dc, cfgSlot[0], w / 2, (h * 0.54).toNumber(), Gfx.FONT_TINY,
-                 Gfx.TEXT_JUSTIFY_CENTER, true, w * 0.82);
-
+        // Top thin battery progress bar
         if (cfgShowProgress) {
-            var value = progressValue();
-            dc.setPenWidth(1);
-            dc.setColor(progressColor(), Gfx.COLOR_TRANSPARENT);
-            if (cfgLayout == 0) {
-                dc.drawRectangle(pad, barY, barW, barH);
-            }
-            var inset = (cfgLayout == 0) ? 2 : 0;
-            var fill = ((barW - 2 * inset) * value).toNumber();
-            if (fill > 0) {
-                dc.fillRectangle(pad + inset, barY + inset, fill, barH - 2 * inset);
+            var topBarY = (h * 0.18).toNumber();
+            dc.setColor(track, Gfx.COLOR_TRANSPARENT);
+            dc.fillRectangle(pad, topBarY, barW, barH);
+            var battFill = (barW * clampRatio(battery / 100.0)).toNumber();
+            if (battFill > 0) {
+                dc.setColor(battColor, Gfx.COLOR_TRANSPARENT);
+                dc.fillRectangle(pad, topBarY, battFill, barH);
             }
         }
 
-        // bottom fields
-        var bottomY = (h * 0.88).toNumber();
-        drawSlot(dc, cfgSlot[1], pad, bottomY, Gfx.FONT_XTINY,
-                 Gfx.TEXT_JUSTIFY_LEFT, true, w / 2 - pad - 4);
-        drawSlot(dc, cfgSlot[2], w - pad, bottomY, Gfx.FONT_XTINY,
-                 Gfx.TEXT_JUSTIFY_RIGHT, true, w / 2 - pad - 4);
+        // Main time
+        var timeFont = pickTimeFont(dc, (w * 0.82).toNumber());
+        dc.setColor(fg, Gfx.COLOR_TRANSPARENT);
+        dc.drawText(w / 2, (h * 0.37).toNumber(), timeFont, timeString,
+                    Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
+
+        // Thin structural dividers
+        var divY = (h * 0.54).toNumber();
+        dc.setPenWidth(1);
+        dc.setColor(track, Gfx.COLOR_TRANSPARENT);
+        dc.drawLine(pad, divY, w - pad, divY);
+        dc.drawLine(w / 2, divY + 5, w / 2, (h * 0.76).toNumber());
+
+        // Two-column metrics (left = Slot 1, right = Slot 2)
+        var colMaxW = w / 2 - pad - 8;
+        var labelY = (h * 0.61).toNumber();
+        var valueY = (h * 0.71).toNumber();
+        drawMetricColumn(dc, cfgSlot[1], (pad + w / 2) / 2, labelY, valueY, colMaxW);
+        drawMetricColumn(dc, cfgSlot[2], (w / 2 + w - pad) / 2, labelY, valueY, colMaxW);
+
+        // Bottom steps readout + thin steps progress bar
+        drawMetricInline(dc, cfgSlot[0], w / 2, (h * 0.83).toNumber(), barW);
+        if (cfgShowProgress) {
+            var botBarY = (h * 0.91).toNumber();
+            dc.setColor(track, Gfx.COLOR_TRANSPARENT);
+            dc.fillRectangle(pad, botBarY, barW, barH);
+            var stepsFill = (barW * stepsPct).toNumber();
+            if (stepsFill > 0) {
+                dc.setColor(accent, Gfx.COLOR_TRANSPARENT);
+                dc.fillRectangle(pad, botBarY, stepsFill, barH);
+            }
+        }
     }
 
     // ---------- monochrome screens with subscreen (Instinct) ----------
